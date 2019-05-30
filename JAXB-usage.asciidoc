@@ -42,7 +42,7 @@ public class Customer {
 }
 ```
 
-The trick is the [XmlJavaTypeAdapter](https://docs.oracle.com/javase/8/docs/api/javax/xml/bind/annotation/adapters/XmlJavaTypeAdapter.html) annotation which can be applied to fields, getters/setters, packages, etc. 
+The trick is the https://docs.oracle.com/javase/8/docs/api/javax/xml/bind/annotation/adapters/XmlJavaTypeAdapter.html[XmlJavaTypeAdapter] annotation which can be applied to fields, getters/setters, packages, etc. 
 In fact the most convenient usage of this library is probably to apply the 
 annotations at the *package level*. Thereby you do not have to annotate each element/attribute 
 individually. Simply put something like the following in your `package-info.java` file:
@@ -108,7 +108,7 @@ the `getCurrentZoneOffset()` method.
 * The XML `xs:time` and `xs:dateTime` data types allow for unlimited number of 
 digits in the fractional part of the seconds element. For example the following 
 is a perfectly valid `xs:time` value: "23:30:28.123456789012345678901234567890". 
-In order to overcome this discrepancy while unmarshalling (parsing text into Java type), the `OffsetDateTimeXmlAdapter` and `OffsetDateTime` will silently truncate such excessive digits. 
+In order to overcome this discrepancy while unmarshalling (parsing text into Java type), the `OffsetDateTimeXmlAdapter` and `OffsetTimeXmlAdapter` will silently truncate such excessive digits. 
 While marshalling they never output more then 9 fractional digits.
 
 
