@@ -81,35 +81,6 @@ generate an XML Schema from your classes, it will use correct schema types.
 which is *not* what you want)
 
 
-## Differences between XML date/time types and Java's Offset datetime classes
-
-The `OffsetTime` and `OffsetDateTime` classes introduced in Java 8 are
-the closest equivalents from the java.time package to the XML Schema date 
-and time values. However, there are a few subtle differences:
-
-* The XML date/time data types allows for the timezone offset to be left out. 
-Therefore, when unmarshalling, we may have to supply our own value for the offset. 
-This value should depend entirely on the scenario. By default the library will 
-supply the current offset from the JVM's default `ZoneId`, but this may not be 
-what you want. In this case then extend the adapters and override 
-the `getCurrentZoneOffset()` method.
-
-* Java doesn't have a date-only data type. Two different adapters are
-  provided for converting to/from `xs:date`:
-   ** `OffsetDateClassXmlAdapter` uses a custom `OffsetDate` class which is merely 
-       a thin wrapper around the `OffsetDateTime` class from the JDK. This is
-       likely to be the most convenient alternative if you want to apply
-       the `@XmlJavaTypeAdapter` annotation at the package level.
-   ** `OffsetDateXmlAdapter` uses the JDK's own `OffsetDateTimeClass`
-      with the time set to midnight. This is likely to be the most convenient
-      alternative if you are using XJC to generate classes from XML schema.
-
-* The XML `xs:time` and `xs:dateTime` data types allow for unlimited number of 
-digits in the fractional part of the seconds element. For example the following 
-is a perfectly valid `xs:time` value: "23:30:28.123456789012345678901234567890". 
-In order to overcome this discrepancy while unmarshalling (parsing text into Java type), the `OffsetDateTimeXmlAdapter` and `OffsetTimeXmlAdapter` will silently truncate such excessive digits. 
-While marshalling they never output more then 9 fractional digits.
-
 
 ## Usage with XJC
 
@@ -157,3 +128,32 @@ Thereby it will automatically be picked up by the Maven plugin.
 
 
 
+
+## Differences between XML date/time types and Java's Offset datetime classes
+
+The `OffsetTime` and `OffsetDateTime` classes introduced in Java 8 are
+the closest equivalents from the java.time package to the XML Schema date 
+and time values. However, there are a few subtle differences:
+
+* The XML date/time data types allows for the timezone offset to be left out. 
+Therefore, when unmarshalling, we may have to supply our own value for the offset. 
+This value should depend entirely on the scenario. By default the library will 
+supply the current offset from the JVM's default `ZoneId`, but this may not be 
+what you want. In this case then extend the adapters and override 
+the `getCurrentZoneOffset()` method.
+
+* Java doesn't have a date-only data type. Two different adapters are
+  provided for converting to/from `xs:date`:
+   ** `OffsetDateClassXmlAdapter` uses a custom `OffsetDate` class which is merely 
+       a thin wrapper around the `OffsetDateTime` class from the JDK. This is
+       likely to be the most convenient alternative if you want to apply
+       the `@XmlJavaTypeAdapter` annotation at the package level.
+   ** `OffsetDateXmlAdapter` uses the JDK's own `OffsetDateTimeClass`
+      with the time set to midnight. This is likely to be the most convenient
+      alternative if you are using XJC to generate classes from XML schema.
+
+* The XML `xs:time` and `xs:dateTime` data types allow for unlimited number of 
+digits in the fractional part of the seconds element. For example the following 
+is a perfectly valid `xs:time` value: "23:30:28.123456789012345678901234567890". 
+In order to overcome this discrepancy while unmarshalling (parsing text into Java type), the `OffsetDateTimeXmlAdapter` and `OffsetTimeXmlAdapter` will silently truncate such excessive digits. 
+While marshalling they never output more then 9 fractional digits.
