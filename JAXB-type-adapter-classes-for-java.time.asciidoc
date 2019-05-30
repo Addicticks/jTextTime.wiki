@@ -1,4 +1,3 @@
-= JAXB type adapter classes for java.time
 
 The library includes classes intended for use with JAXB.
 
