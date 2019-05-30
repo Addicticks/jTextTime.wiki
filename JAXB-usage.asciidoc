@@ -62,10 +62,10 @@ individually. Simply put something like the following in your `package-info.java
 })
 package org.example.mydtopackage;
 
-import com.addicticks.jaxb.adapters.time.OffsetDate;
-import com.addicticks.jaxb.adapters.time.OffsetDateTimeXmlAdapter;
-import com.addicticks.jaxb.adapters.time.OffsetDateClassXmlAdapter;
-import com.addicticks.jaxb.adapters.time.OffsetTimeXmlAdapter;
+import com.addicticks.texttime.jaxb.OffsetDate;
+import com.addicticks.texttime.jaxb.OffsetDateTimeXmlAdapter;
+import com.addicticks.texttime.jaxb.OffsetDateClassXmlAdapter;
+import com.addicticks.texttime.jaxb.OffsetTimeXmlAdapter;
 import java.time.OffsetDateTime;
 import java.time.OffsetTime;
 import javax.xml.bind.annotation.XmlSchemaType;
