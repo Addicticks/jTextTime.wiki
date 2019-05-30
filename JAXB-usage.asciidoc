@@ -97,11 +97,11 @@ the `getCurrentZoneOffset()` method.
 
 * Java doesn't have a date-only data type. Two different adapters are
   provided for converting to/from `xs:date`:
-    * `OffsetDateClassXmlAdapter` uses a custom `OffsetDate` class which is merely 
+   ** `OffsetDateClassXmlAdapter` uses a custom `OffsetDate` class which is merely 
        a thin wrapper around the `OffsetDateTime` class from the JDK. This is
        likely to be the most convenient alternative if you want to apply
        the `@XmlJavaTypeAdapter` annotation at the package level.
-    * `OffsetDateXmlAdapter` uses the JDK's own `OffsetDateTimeClass`
+   ** `OffsetDateXmlAdapter` uses the JDK's own `OffsetDateTimeClass`
       with the time set to midnight. This is likely to be the most convenient
       alternative if you are using XJC to generate classes from XML schema.
 
@@ -140,11 +140,11 @@ should look like this:
                  XML date       :   OffsetDateTime  (time value truncated)
                  XML time       :   OffsetTime                             -->
              
-        <xjc:javaType adapter="com.addicticks.jaxb.adapters.time.OffsetDateTimeXmlAdapter"
+        <xjc:javaType adapter="com.addicticks.texttime.jaxb.OffsetDateTimeXmlAdapter"
                       name="java.time.OffsetDateTime" xmlType="xs:dateTime"/>
-        <xjc:javaType adapter="com.addicticks.jaxb.adapters.time.OffsetDateXmlAdapter"
+        <xjc:javaType adapter="com.addicticks.texttime.jaxb.OffsetDateXmlAdapter"
                       name="java.time.OffsetDateTime" xmlType="xs:date"/>
-        <xjc:javaType adapter="com.addicticks.jaxb.adapters.time.OffsetTimeXmlAdapter"
+        <xjc:javaType adapter="com.addicticks.texttime.jaxb.OffsetTimeXmlAdapter"
                       name="java.time.OffsetTime" xmlType="xs:time"/>
         
     </jxb:globalBindings>
