@@ -15,7 +15,7 @@ achieve this goal:
 | `OffsetDateTimeXmlAdapter` | `xs:dateTime` | `OffsetDateTime` 
 | `OffsetTimeXmlAdapter` | `xs:time` | `OffsetTime`
 | `OffsetDateXmlAdapter` | `xs:date` | `OffsetDateTime` (with time fields set to midnight)
-| `OffsetDateClassXmlAdapter` | `xs:date` | `OffsetDate` (custom class)
+| `OffsetDateClassXmlAdapter` | `xs:date` | `OffsetDate` (a custom class included in the library)
 |==========================
 
 ## Usage in classes
