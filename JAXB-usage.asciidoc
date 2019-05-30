@@ -115,7 +115,7 @@ While marshalling they never output more then 9 fractional digits.
 ## Usage with XJC
 
 If you generate Java classes from XML schema using the `xjc` tool then you must 
-use a so-called bindings file to instruct the xjc tool which adapter you want to use.
+use a so-called _bindings file_ to instruct the xjc tool which adapter you want to use.
 
 Using the out-of-the-box adapters from this library then the bindings file 
 should look like this:
@@ -152,9 +152,9 @@ should look like this:
 </jxb:bindings>
 ``` 
 
-If you are using the [JAXB2 Maven Plugin](https://www.mojohaus.org/jaxb2-maven-plugin/)
+If you are using the https://www.mojohaus.org/jaxb2-maven-plugin/[JAXB2 Maven Plugin]
 then name the file `jaxb-datetime-bindings.xjb` and place it in `src/main/xjb`.
-Thereby it will automatically be picked up by the plugin.
+Thereby it will automatically be picked up by the Maven plugin.
 
 
 
