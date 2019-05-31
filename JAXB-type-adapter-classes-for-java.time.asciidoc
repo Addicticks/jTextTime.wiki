@@ -163,6 +163,6 @@ to use a range from 0 to 60, while the JSR-310 Java types of `OffsetDateTime`
 and `OffsetTime` only allow the range 0 to 59. The difference is leap seconds.
 For example "2016-12-31T23:59:60Z" is actually a point in time because a leap
 second was added that year. The jTexttime library would fail in parsing such
-a value. However, in real life, it is very that a system will produce a value 
+a value. However, in real life, it is very unlikely that a system will produce a value 
 like that as most systems tend to spread out the leap second over the last part
 of the 31st of December or to use the value "23:59:59" twice. 
