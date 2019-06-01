@@ -120,7 +120,7 @@ should look like this:
     </jxb:globalBindings>
 
 </jxb:bindings>
-``` 
+```
 
 If you are using the https://www.mojohaus.org/jaxb2-maven-plugin/[JAXB2 Maven Plugin]
 then name the file `jaxb-datetime-bindings.xjb` and place it in `src/main/xjb`.
@@ -160,7 +160,7 @@ public class OffsetDateTimeXmlAdapterUTCDefault extends OffsetDateTimeXmlAdapter
 }
 ```
 
-... and then use the custom class in your JAXB annotations or in the XJC bindings file.
+...and then use the custom class name in your JAXB annotations or in the XJC bindings file.
 
 
 ## Differences between XML date/time types and Java's Offset datetime classes
