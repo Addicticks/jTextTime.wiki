@@ -127,6 +127,40 @@ then name the file `jaxb-datetime-bindings.xjb` and place it in `src/main/xjb`.
 Thereby it will automatically be picked up by the Maven plugin.
 
 
+## Dealing with a missing timezone offset
+
+In the next section you are presented with the differences between
+the XML Schema Date Time format and the `java.time` objects
+and why conversion between the two worlds require careful consideration.
+
+The major problem to tackle is that the authors of the XML Schema 
+made the mistake of making the timezone offset optional. For this
+reason, the XmlAdapter must be able to parse a string value such as
+
+    2018-05-22T23:44:51
+
+Out-of-the box, the adapters provide a best guess of what the timezone might
+be when not explicitly specified. The default implementation is to use the system's 
+default ZoneId and then find the offset for that Zone at the local time from the text. Say for example
+that the system's default ZoneId is 'Europe/Paris'. The resulting timezone
+offset for the above text value would then be '+02:00' because Paris was using
+DST in May 2018.
+
+If, for whatever reason, you are unhappy with the default implementation, then
+you'll need to subclass the XmlAdapter and override the `getZoneOffsetFor...()` method. 
+For example you may want the default to always be UTC:
+
+```java
+public class OffsetDateTimeXmlAdapterUTCDefault extends OffsetDateTimeXmlAdapter {
+
+    @Override
+    public ZoneOffset getZoneOffsetForDateTime(LocalDateTime localDateTime) {
+        return ZoneOffset.UTC;
+    }
+}
+```
+
+... and then use the custom class in your JAXB annotations or in the XJC bindings file.
 
 
 ## Differences between XML date/time types and Java's Offset datetime classes
@@ -140,7 +174,7 @@ Therefore, when unmarshalling, we may have to supply our own value for the offse
 This value should depend entirely on the scenario. By default the library will 
 supply the current offset from the JVM's default `ZoneId`, but this may not be 
 what you want. In this case then extend the adapters and override 
-the `getCurrentZoneOffset()` method.
+the `getZoneOffsetFor...()` method.
 
 * Java doesn't have a date-only data type. Two different adapters are
   provided for converting to/from `xs:date`:
