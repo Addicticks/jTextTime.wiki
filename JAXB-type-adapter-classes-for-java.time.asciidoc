@@ -200,3 +200,13 @@ second was added that year. The jTexttime library would fail in parsing such
 a value. However, in real life, it is very unlikely that a system will produce a value 
 like that as most systems tend to spread out the leap second over the last part
 of the 31st of December or to use the value "23:59:59" twice. 
+
+* The XML `xs:time` and `xs:dateTime` data types allow for a special midnight
+time value: `24:00:00`. The following two values are the same according to the
+https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/[XSD specification]:
+`2022-02-28T24:00:00Z` and `2022-03-01T00:00:00Z`. This library fully supports
+parsing this special midnight value during unmarshalling, however it will
+never marshal into this value but instead use the `00:00:00` notation. 
+It is the opinion of the author that support for the `24:00:00` is an 
+unnecessary complication in the XSD specification and that there is no purpose 
+in making the situation worse for other consumers by ever _producing_ such a value.
