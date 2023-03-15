@@ -67,10 +67,10 @@ import com.addicticks.texttime.jaxb.OffsetDateClassXmlAdapter;
 import com.addicticks.texttime.jaxb.OffsetTimeXmlAdapter;
 import java.time.OffsetDateTime;
 import java.time.OffsetTime;
-import javax.xml.bind.annotation.XmlSchemaType;
-import javax.xml.bind.annotation.XmlSchemaTypes;
-import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapters;
+import javax.xml.bind.annotation.XmlSchemaType;  /* or jakarta namespace */
+import javax.xml.bind.annotation.XmlSchemaTypes; /* or jakarta namespace */
+import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter; /* or jakarta namespace */
+import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapters; /* or jakarta namespace */
 
 ```
 
